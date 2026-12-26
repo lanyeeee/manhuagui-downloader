@@ -36,17 +36,17 @@ pub struct DecryptResult {
     pub next_id: i64,
     /// 上一个章节id，如果没有则为0
     pub prev_id: i64,
-    /// 应该是凭证之类的东西，用不到
+    /// 图片鉴权参数
     pub sl: Sl,
 }
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Sl {
-    /// 看起来是时间戳
-    e: i64,
-    /// 不知道有啥用 (`agr1qEo-yIKXp_vfN6HbYg`)
-    m: String,
+    /// 过期时间戳
+    pub e: i64,
+    /// 鉴权签名 (`agr1qEo-yIKXp_vfN6HbYg`)
+    pub m: String,
 }
 
 #[instrument(level = "error", skip_all)]
