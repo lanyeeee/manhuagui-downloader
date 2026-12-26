@@ -166,11 +166,16 @@ impl ManhuaguiClient {
 
         let decrypt_result = decrypt(&body).wrap_err("解密失败")?;
 
+        let path = &decrypt_result.path;
+        let e = decrypt_result.sl.e;
+        let m = &decrypt_result.sl.m;
         let urls = decrypt_result
             .files
             .iter()
-            .map(|file| format!("https://i.hamreus.com{}{file}", decrypt_result.path))
-            .map(|url| url.trim_end_matches(".webp").to_string())
+            .map(|file| {
+                let file = file.trim_end_matches(".webp");
+                format!("https://i.hamreus.com{path}{file}?e={e}&m={m}")
+            })
             .collect();
 
         Ok(urls)
